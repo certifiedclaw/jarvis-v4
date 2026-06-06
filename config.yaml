@@ -1,0 +1,90 @@
+# ============================================================
+#  JARVIS v3  ·  config.yaml
+#  All settings live here. Edit freely.
+# ============================================================
+
+app:
+  name: "JARVIS"
+  version: "3.0.0"
+  first_run: true          # Auto-set to false after welcome screen
+  theme: "dark"            # "dark" | "light"
+  hotkey: "ctrl+alt+j"
+  show_on_startup: true
+  minimize_to_tray: true
+
+llm:
+  ollama_url: "http://localhost:11434"
+  default_model: "qwen3:8b"
+  fast_model: "qwen3:8b"
+  deep_model: "qwen3:14b"
+  vision_model: "llava:latest"
+  temperature: 0.7
+  num_ctx: 8192
+  timeout_seconds: 120
+  auto_route: true
+  route_threshold: 400
+  auto_pull_models:
+    - "qwen3:8b"
+
+memory:
+  db_path: "./data/memory.db"
+  embedding_model: "all-MiniLM-L6-v2"
+  relevance_threshold: 0.35
+  max_context_tokens: 800
+  chat_history_limit: 100
+
+voice:
+  enabled: false
+  wake_words:
+    - "hey jarvis"
+    - "jarvis"
+  tts_rate: 175
+  tts_volume: 0.92
+  vosk_model_dirs:
+    - "./data/vosk-model-small-en-us-0.15"
+  input_device_index: null
+
+browser:
+  cdp_port: 9222
+  cdp_host: "localhost"
+  preferred_browser: "brave"
+  auto_connect: true
+
+pdf:
+  enabled: true
+  auto_index_dirs: []
+  index_db_path: "./data/pdf_index.db"
+  max_file_size_mb: 50
+
+rag:
+  enabled: true
+  index_path: "./data/rag_index"
+  watch_dirs: []
+  chunk_size: 500
+  chunk_overlap: 50
+  top_k: 5
+
+agent:
+  max_tool_rounds: 8
+  max_replan: 2
+  stream_responses: true
+
+plugins:
+  enabled: true
+  plugin_dir: "./plugins"
+
+safety:
+  allowed_paths:
+    - "~"
+    - "."
+  confirm_on:
+    - "delete"
+    - "shell"
+    - "write_file"
+  max_read_bytes: 5242880
+  max_tool_output: 8000
+
+logging:
+  level: "INFO"
+  log_dir: "./logs"
+  max_log_files: 7
